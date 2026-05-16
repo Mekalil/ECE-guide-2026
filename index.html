@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECE 2026 — Guide Complet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+:root{
+  --bg:#0a0c10;--surf:#111318;--surf2:#181c24;--bord:rgba(255,255,255,.07);
+  --c:var(--text);--text:#e8e6e0;--muted:#7a7a8a;
+  --y:#e8c547;--b:#4fc3f7;--v:#b47cff;--r:#ff6b6b;--g:#69db7c;--o:#ffa94d;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+/* ── HERO ── */
+.hero{position:relative;padding:72px 40px 56px;text-align:center;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:700px;height:480px;background:radial-gradient(ellipse at center,rgba(232,197,71,.1) 0%,rgba(79,195,247,.06) 45%,transparent 70%);pointer-events:none}
+.eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.3em;color:var(--y);text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(44px,8vw,90px);font-weight:900;line-height:.92;letter-spacing:-.02em;margin-bottom:20px}
+.hero h1 span{display:block;-webkit-text-stroke:1px var(--y);color:transparent}
+.hero-desc{max-width:540px;margin:0 auto 32px;color:var(--muted);font-weight:300;font-size:16px}
+.hero-stats{display:flex;justify-content:center;gap:36px;flex-wrap:wrap}
+.stat-num{font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:var(--y);line-height:1}
+.stat-lbl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),rgba(232,197,71,.28),rgba(255,255,255,.07),transparent);margin:16px 0}
+
+/* ── CONTAINER ── */
+.wrap{max-width:1380px;margin:0 auto;padding:0 28px 80px;position:relative;z-index:1}
+
+/* ── NAV ── */
+.tab-nav{display:flex;gap:4px;padding:5px;background:rgba(17,19,24,.88);border:1px solid var(--bord);border-radius:13px;margin-bottom:28px;flex-wrap:wrap;position:sticky;top:14px;z-index:100;backdrop-filter:blur(20px)}
+.tb{flex:1;min-width:100px;padding:9px 13px;border:none;border-radius:9px;cursor:pointer;font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;transition:all .2s;background:transparent;color:var(--muted)}
+.tb:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.tb.on{background:var(--surf2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.tb.on[data-t="chimie"]{color:var(--y)}
+.tb.on[data-t="physique"]{color:var(--b)}
+.tb.on[data-t="num"]{color:var(--v)}
+.tb.on[data-t="freq"]{color:var(--g)}
+.tb.on[data-t="conseils"]{color:var(--o)}
+.tb.on[data-t="sf"]{color:#a8c8ff}
+
+/* ── SECTIONS ── */
+.sec{display:none}
+.sec.on{display:block;animation:si .35s ease}
+@keyframes si{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.sec-hd{display:flex;align-items:flex-end;gap:18px;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--bord)}
+.sec-icon{font-size:44px;line-height:1}
+.sec-title{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;letter-spacing:-.02em}
+.sec-count{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);padding:3px 9px;border:1px solid var(--bord);border-radius:18px}
+
+/* ── SEARCH + CHIPS ── */
+.srch{position:relative;margin-bottom:14px}
+.srch svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+#si{width:100%;padding:13px 18px 13px 42px;background:var(--surf);border:1px solid var(--bord);border-radius:11px;color:var(--text);font-family:'Outfit',sans-serif;font-size:15px;outline:none;transition:border-color .2s}
+#si::placeholder{color:var(--muted)}
+#si:focus{border-color:rgba(232,197,71,.38)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px;align-items:center}
+.cl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-right:3px;white-space:nowrap}
+.chip{padding:5px 13px;border-radius:18px;border:1px solid var(--bord);background:transparent;color:var(--muted);font-family:'Outfit',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .16s;white-space:nowrap}
+.chip:hover{border-color:rgba(232,197,71,.32);color:var(--text)}
+.chip.on{background:rgba(232,197,71,.11);border-color:rgba(232,197,71,.38);color:var(--y)}
+.chip.on[data-f="physique"],.chip.on[data-f="optique"],.chip.on[data-f="mecanique"],.chip.on[data-f="electricite"],.chip.on[data-f="energie"],.chip.on[data-f="ondes"]{background:rgba(79,195,247,.1);border-color:rgba(79,195,247,.28);color:var(--b)}
+.chip.on[data-f="python"]{background:rgba(180,124,255,.1);border-color:rgba(180,124,255,.28);color:var(--v)}
+.rcount{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:14px}
+
+/* ── GRIDS ── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.thm-lbl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin:34px 0 12px;display:flex;align-items:center;gap:10px}
+.thm-lbl::after{content:'';flex:1;height:1px;background:var(--bord)}
+.thm-grp{margin-bottom:36px}
+
+/* ── CARD ── */
+.card{background:var(--surf);border:1px solid var(--bord);border-radius:14px;padding:18px 20px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:14px 14px 0 0}
+.card.ch::before{background:linear-gradient(90deg,var(--y),transparent)}
+.card.ph::before{background:linear-gradient(90deg,var(--b),transparent)}
+.card.bo::before{background:linear-gradient(90deg,var(--y),var(--b))}
+.card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.13);box-shadow:0 10px 36px rgba(0,0,0,.38)}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.card-id{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.1em}
+.badge{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.14em;padding:2px 7px;border-radius:18px;font-weight:500;text-transform:uppercase}
+.bch{background:rgba(232,197,71,.14);color:var(--y);border:1px solid rgba(232,197,71,.24)}
+.bph{background:rgba(79,195,247,.14);color:var(--b);border:1px solid rgba(79,195,247,.24)}
+.bbo{background:rgba(180,124,255,.14);color:var(--v);border:1px solid rgba(180,124,255,.24)}
+.card-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;margin-bottom:9px;line-height:1.3}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.tag{font-size:11px;padding:3px 9px;border-radius:5px;background:rgba(255,255,255,.05);color:var(--muted);border:1px solid var(--bord)}
+.tag.ty{background:rgba(232,197,71,.07);color:rgba(232,197,71,.72);border-color:rgba(232,197,71,.14)}
+.tag.tb2{background:rgba(79,195,247,.07);color:rgba(79,195,247,.72);border-color:rgba(79,195,247,.14)}
+.acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.abtn{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:7px;font-size:11px;font-family:'DM Mono',monospace;font-weight:500;text-decoration:none;transition:all .16s;border:1px solid}
+.apdf{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08);color:var(--muted)}
+.apdf:hover{background:rgba(232,197,71,.09);border-color:rgba(232,197,71,.28);color:var(--y)}
+.ayt{background:rgba(255,80,80,.05);border-color:rgba(255,80,80,.14);color:rgba(255,100,100,.65)}
+.ayt:hover{background:rgba(255,80,80,.14);border-color:rgba(255,80,80,.38);color:var(--r)}
+
+/* ── EMPTY ── */
+.empty{text-align:center;padding:50px;color:var(--muted);font-size:14px;display:none}
+
+/* ── ALERT ── */
+.alert{border-radius:12px;padding:18px 22px;margin-bottom:18px;border-left:3px solid;background:var(--surf)}
+.aw{border-color:var(--o)}.ai{border-color:var(--b)}.ag{border-color:var(--g)}.ar{border-color:var(--r)}
+.alert-t{font-weight:600;margin-bottom:5px;font-size:14px}
+.aw .alert-t{color:var(--o)}.ai .alert-t{color:var(--b)}.ag .alert-t{color:var(--g)}.ar .alert-t{color:var(--r)}
+.alert p,.alert ul{color:var(--muted);font-size:13.5px}.alert ul{padding-left:18px}.alert li{margin-bottom:3px}
+
+/* ── FREQ TABLE ── */
+.ftable{width:100%;border-collapse:collapse;margin:18px 0;font-size:13.5px}
+.ftable th{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:left;padding:9px 14px;border-bottom:1px solid var(--bord)}
+.ftable td{padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle}
+.ftable tr:last-child td{border-bottom:none}
+.fbar{height:5px;border-radius:3px;background:var(--y);display:inline-block}
+.fbar.b{background:var(--b)}.fbar.v{background:var(--v)}
+.fct{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);white-space:nowrap;margin-left:8px}
+
+/* ── CONSEILS ── */
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-bottom:36px}
+.cc{background:var(--surf);border:1px solid var(--bord);border-radius:14px;padding:24px;position:relative;overflow:hidden}
+.cc::after{content:attr(data-e);position:absolute;bottom:-8px;right:12px;font-size:58px;opacity:.07;pointer-events:none;line-height:1}
+.cn{font-family:'DM Mono',monospace;font-size:10px;color:var(--o);letter-spacing:.28em;margin-bottom:8px;text-transform:uppercase}
+.ct{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:10px}
+.cb{color:var(--muted);font-size:14px;line-height:1.7}
+.cb strong{color:var(--text);font-weight:500}
+.cb em{color:var(--b);font-style:normal}
+
+/* ── SF CARDS ── */
+.sfg{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;margin-bottom:36px}
+.sfc{background:var(--surf);border:1px solid var(--bord);border-radius:14px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.sfc:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(0,0,0,.38)}
+.sfh{padding:18px 20px 14px;border-bottom:1px solid var(--bord)}
+.sfcat{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.28em;text-transform:uppercase;margin-bottom:7px}
+.sfcat.cy{color:var(--y)}.sfcat.cb2{color:var(--b)}.sfcat.cv{color:var(--v)}.sfcat.cbo{color:#a8c8ff}
+.sft{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;margin-bottom:5px;line-height:1.3}
+.sfd{font-size:13px;color:var(--muted);line-height:1.5}
+.sfb{padding:14px 20px 18px}
+.steps{list-style:none}
+.steps li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:13px;line-height:1.5}
+.steps li:last-child{border-bottom:none}
+.sn{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);min-width:18px;margin-top:2px}
+.st strong{color:var(--y);font-weight:500}
+.st em{color:var(--b);font-style:normal}
+.katex-box{background:rgba(232,197,71,.07);border:1px solid rgba(232,197,71,.18);border-radius:7px;padding:9px 14px;margin-top:10px;text-align:center;font-size:13px}
+.warn-box{background:rgba(255,107,107,.06);border:1px solid rgba(255,107,107,.18);border-radius:9px;padding:10px 14px;margin-top:10px;font-size:13px;color:#ff9090}
+.tip-box{background:rgba(79,195,247,.06);border:1px solid rgba(79,195,247,.18);border-radius:9px;padding:10px 14px;margin-top:10px;font-size:13px;color:rgba(79,195,247,.8)}
+.ok-box{background:rgba(105,219,124,.06);border:1px solid rgba(105,219,124,.18);border-radius:9px;padding:10px 14px;margin-top:10px;font-size:13px;color:rgba(105,219,124,.8)}
+.sf-lbl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin:32px 0 14px;display:flex;align-items:center;gap:10px}
+.sf-lbl::after{content:'';flex:1;height:1px;background:var(--bord)}
+
+/* ── TIMELINE ── */
+.tl{position:relative;padding-left:26px}
+.tl::before{content:'';position:absolute;left:5px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--y),var(--b))}
+.tli{position:relative;padding-bottom:22px;padding-left:14px}
+.tli::before{content:'';position:absolute;left:-24px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--y);border:2px solid var(--bg)}
+.tli:nth-child(2n)::before{background:var(--b)}
+.tlt{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:3px;letter-spacing:.08em}
+.tlti{font-weight:600;font-size:13px;margin-bottom:3px}
+.tld{font-size:12px;color:var(--muted)}
+
+/* ── FOOTER ── */
+.footer{text-align:center;padding:36px;border-top:1px solid var(--bord);color:var(--muted);font-size:12px;font-family:'DM Mono',monospace}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
+.rv.vis{opacity:1;transform:translateY(0)}
+
+@media(max-width:680px){
+  .hero{padding:56px 18px 40px}
+  .wrap{padding:0 14px 56px}
+  .tb{font-size:11px;min-width:80px;padding:7px 9px}
+  .sec-title{font-size:26px}
+  .grid{grid-template-columns:1fr}
+  .cg,.sfg{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="eyebrow">Terminale Spé Physique-Chimie · Bac 2026</div>
+  <h1>Guide<span>ECE 2026</span></h1>
+  <p class="hero-desc">90 sujets avec PDF &amp; vidéos, filtres par chapitre, formules en KaTeX, savoir-faire complets — tout pour réussir l'épreuve expérimentale.</p>
+  <div class="hero-stats">
+    <div><div class="stat-num">90</div><div class="stat-lbl">Sujets</div></div>
+    <div><div class="stat-num">1h</div><div class="stat-lbl">Durée ECE</div></div>
+    <div><div class="stat-num">20</div><div class="stat-lbl">Points</div></div>
+    <div><div class="stat-num">6</div><div class="stat-lbl">Coeff.</div></div>
+  </div>
+</div>
+<div class="divider"></div>
+
+<div class="wrap">
+
+<nav class="tab-nav">
+  <button class="tb on" data-t="tous" onclick="sw(this,'tous')">🔍 Tous</button>
+  <button class="tb" data-t="chimie" onclick="sw(this,'chimie')">⚗️ Chimie</button>
+  <button class="tb" data-t="physique" onclick="sw(this,'physique')">⚡ Physique</button>
+  <button class="tb" data-t="num" onclick="sw(this,'num')">💻 Numérique</button>
+  <button class="tb" data-t="freq" onclick="sw(this,'freq')">📊 Fréquences</button>
+  <button class="tb" data-t="conseils" onclick="sw(this,'conseils')">🎯 Réussir l'ECE</button>
+  <button class="tb" data-t="sf" onclick="sw(this,'sf')">🔬 Savoir-faire</button>
+</nav>
+
+<!-- ══════════ TOUS ══════════ -->
+<div class="sec on" id="t-tous">
+  <div class="sec-hd">
+    <div class="sec-icon">📋</div>
+    <div><div class="sec-title">Tous les sujets</div><div class="sec-count">90 sujets · ECE 2026</div></div>
+  </div>
+  <div class="srch">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="si" placeholder="Titrage, lentille, Python, dissolution…" oninput="filt()">
+  </div>
+  <div class="chips" id="chips">
+    <span class="cl">Chapitre</span>
+    <button class="chip on" data-f="all" onclick="sc(this)">Tous</button>
+    <button class="chip" data-f="titrage" onclick="sc(this)">⚗️ Titrage</button>
+    <button class="chip" data-f="cinetique" onclick="sc(this)">⚗️ Cinétique</button>
+    <button class="chip" data-f="synthese" onclick="sc(this)">⚗️ Synthèse</button>
+    <button class="chip" data-f="electrochimie" onclick="sc(this)">⚗️ Électrochimie</button>
+    <button class="chip" data-f="dissolution" onclick="sc(this)">⚗️ Dissolution</button>
+    <button class="chip" data-f="optique" onclick="sc(this)">⚡ Optique</button>
+    <button class="chip" data-f="mecanique" onclick="sc(this)">⚡ Mécanique</button>
+    <button class="chip" data-f="electricite" onclick="sc(this)">⚡ Électricité</button>
+    <button class="chip" data-f="energie" onclick="sc(this)">⚡ Énergie</button>
+    <button class="chip" data-f="ondes" onclick="sc(this)">⚡ Ondes</button>
+    <button class="chip" data-f="python" onclick="sc(this)">💻 Python/Arduino</button>
+  </div>
+  <div class="rcount" id="rc"></div>
+  <div class="grid" id="ag"></div>
+  <div class="empty" id="em">🔬 Aucun sujet ne correspond.</div>
+</div>
+
+<!-- ══════════ CHIMIE ══════════ -->
+<div class="sec" id="t-chimie">
+  <div class="sec-hd"><div class="sec-icon">⚗️</div><div><div class="sec-title" style="color:var(--y)">Chimie</div><div class="sec-count" id="cc-chimie"></div></div></div>
+  <div class="thm-grp"><div class="thm-lbl">Titrages</div><div class="grid" id="g-titrage"></div></div>
+  <div class="thm-grp"><div class="thm-lbl">Suivi cinétique</div><div class="grid" id="g-cinetique"></div></div>
+  <div class="thm-grp"><div class="thm-lbl">Synthèse & Extraction</div><div class="grid" id="g-synthese"></div></div>
+  <div class="thm-grp"><div class="thm-lbl">Électrochimie (Piles &amp; Électrolyse)</div><div class="grid" id="g-electrochimie"></div></div>
+  <div class="thm-grp"><div class="thm-lbl">Dissolution &amp; Dilution</div><div class="grid" id="g-dissolution"></div></div>
+</div>
+
+<!-- ══════════ PHYSIQUE ══════════ -->
+<div class="sec" id="t-physique">
+  <div class="sec-hd"><div class="sec-icon">⚡</div><div><div class="sec-title" style="color:var(--b)">Physique</div><div class="sec-count" id="cc-physique"></div></div></div>
+  <div class="thm-grp"><div class="thm-lbl">Optique</div><div class="grid" id="g-optique"></div></div>
+  <div class="thm-grp"><div class="thm-lbl">Mécanique</div><div class="grid" id="g-mecanique"></div></div>
+  <div class="thm-grp"><div class="thm-lbl">Électricité</div><div class="grid" id="g-electricite"></div></div>
+  <div class="thm-grp"><div class="thm-lbl">Énergie &amp; Thermodynamique</div><div class="grid" id="g-energie"></div></div>
+  <div class="thm-grp"><div class="thm-lbl">Ondes &amp; Signaux</div><div class="grid" id="g-ondes"></div></div>
+</div>
+
+<!-- ══════════ NUMÉRIQUE ══════════ -->
+<div class="sec" id="t-num">
+  <div class="sec-hd"><div class="sec-icon">💻</div><div><div class="sec-title" style="color:var(--v)">Numérique</div><div class="sec-count">Python · Arduino · Tableur</div></div></div>
+  <div class="alert ai" style="margin-bottom:24px"><div class="alert-t">💡 Environ 40% des sujets</div><p>Un programme Python à <strong>compléter</strong> (jamais à créer de zéro), ou un tableur grapheur à exploiter. Ce sont souvent des points faciles perdus faute de préparation.</p></div>
+  <div class="thm-grp"><div class="thm-lbl">Programme Python</div><div class="grid" id="g-python"></div></div>
+  <div class="thm-grp"><div class="thm-lbl">Arduino / Microcontrôleur</div><div class="grid" id="g-arduino"></div></div>
+  <div class="thm-grp"><div class="thm-lbl">Tableur / Logiciel d'acquisition</div><div class="grid" id="g-tableur"></div></div>
+</div>
+
+<!-- ══════════ FRÉQUENCES ══════════ -->
+<div class="sec" id="t-freq">
+  <div class="sec-hd"><div class="sec-icon">📊</div><div><div class="sec-title">Fréquences</div><div class="sec-count">Techniques les plus tombées sur 90 sujets</div></div></div>
+  <table class="ftable">
+    <thead><tr><th>Technique</th><th>Fréquence estimée</th><th>Domaine</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Dissolution / Dilution</strong></td><td><span class="fbar" style="width:190px"></span><span class="fct">~38 sujets</span></td><td><span class="badge bch">Chimie</span></td></tr>
+      <tr><td><strong>Titrage colorimétrique</strong></td><td><span class="fbar" style="width:150px"></span><span class="fct">~22 sujets</span></td><td><span class="badge bch">Chimie</span></td></tr>
+      <tr><td><strong>Programme Python</strong></td><td><span class="fbar v" style="width:130px"></span><span class="fct">~18 sujets</span></td><td><span class="badge bbo">Les deux</span></td></tr>
+      <tr><td><strong>Tableur / Grapheur</strong></td><td><span class="fbar b" style="width:120px"></span><span class="fct">~18 sujets</span></td><td><span class="badge bph">Physique</span></td></tr>
+      <tr><td><strong>Spectrophotométrie (cinétique)</strong></td><td><span class="fbar" style="width:85px"></span><span class="fct">~10 sujets</span></td><td><span class="badge bch">Chimie</span></td></tr>
+      <tr><td><strong>Électrolyse</strong></td><td><span class="fbar" style="width:75px"></span><span class="fct">~8 sujets</span></td><td><span class="badge bch">Chimie</span></td></tr>
+      <tr><td><strong>Distance focale / Optique</strong></td><td><span class="fbar b" style="width:70px"></span><span class="fct">~8 sujets</span></td><td><span class="badge bph">Physique</span></td></tr>
+      <tr><td><strong>Pointage vidéo</strong></td><td><span class="fbar b" style="width:62px"></span><span class="fct">~7 sujets</span></td><td><span class="badge bph">Physique</span></td></tr>
+      <tr><td><strong>Charge/décharge condensateur</strong></td><td><span class="fbar b" style="width:58px"></span><span class="fct">~7 sujets</span></td><td><span class="badge bph">Physique</span></td></tr>
+      <tr><td><strong>Montage à reflux</strong></td><td><span class="fbar" style="width:52px"></span><span class="fct">~6 sujets</span></td><td><span class="badge bch">Chimie</span></td></tr>
+      <tr><td><strong>CCM</strong></td><td><span class="fbar" style="width:50px"></span><span class="fct">~6 sujets</span></td><td><span class="badge bch">Chimie</span></td></tr>
+      <tr><td><strong>Diffraction laser</strong></td><td><span class="fbar b" style="width:48px"></span><span class="fct">~5 sujets</span></td><td><span class="badge bph">Physique</span></td></tr>
+      <tr><td><strong>Piles (montage)</strong></td><td><span class="fbar" style="width:45px"></span><span class="fct">~5 sujets</span></td><td><span class="badge bch">Chimie</span></td></tr>
+      <tr><td><strong>Calorimétrie</strong></td><td><span class="fbar b" style="width:40px"></span><span class="fct">~5 sujets</span></td><td><span class="badge bph">Physique</span></td></tr>
+    </tbody>
+  </table>
+  <div class="alert aw"><div class="alert-t">🎯 Top 5 prioritaires</div><p><strong>Dissolution/dilution · titrage colorimétrique · Python (compléter) · tableur/courbe · électrolyse</strong> — couvrent plus de la moitié des sujets.</p></div>
+</div>
+
+<!-- ══════════ CONSEILS ══════════ -->
+<div class="sec" id="t-conseils">
+  <div class="sec-hd"><div class="sec-icon">🎯</div><div><div class="sec-title" style="color:var(--o)">Réussir l'ECE</div><div class="sec-count">Format officiel &amp; stratégie</div></div></div>
+
+  <div class="alert ar" style="margin-bottom:28px">
+    <div class="alert-t">⚠️ Format officiel ECE (textes réglementaires)</div>
+    <ul>
+      <li>Durée : <strong>1 heure</strong> (pas 3h30 — attention, les ECE durent 1h !)</li>
+      <li>Notation : <strong>20 points</strong>, coefficient 6 en spécialité</li>
+      <li>Support : sujet à trous remis le jour J — tu réponds directement dessus</li>
+      <li>Dialogue : l'<strong>examinateur</strong> joue un rôle central. Il peut t'aider si tu bloques, te poser des questions pour valider tes compétences. <em>Ce n'est pas un interrogatoire.</em></li>
+      <li>4 compétences évaluées : <strong>S'approprier · Analyser/Raisonner · Réaliser · Valider/Communiquer</strong></li>
+      <li>Calculatrice personnelle interdite — une calculatrice de collège est fournie, ou tu utilises celle de l'ordinateur</li>
+      <li>À apporter : <strong>convocation, pièce d'identité, blouse</strong></li>
+    </ul>
+  </div>
+
+  <div class="cg">
+    <div class="cc" data-e="⏱️"><div class="cn">Conseil 01</div><div class="ct">Gérer le temps (1h = ~3 min/question)</div><div class="cb">Lis <strong>tout le sujet en 3–4 min</strong> avant de toucher quoi que ce soit. Identifie les parties indépendantes. Si tu bloques plus de <strong>2–3 min</strong> sur une question : appelle l'examinateur ou passe et reviens. Le dialogue avec le prof est officiellement encouragé.</div></div>
+    <div class="cc" data-e="📞"><div class="cn">Conseil 02</div><div class="ct">Appeler l'examinateur sans hésiter</div><div class="cb">Dès que tu as répondu à une question nécessitant validation, <strong>appelle immédiatement</strong>. Ne perds pas de temps à chercher seul ce que l'examinateur peut confirmer en 30 secondes. C'est son rôle de te faire avancer. Les élèves qui <em>veulent trop bien faire</em> perdent souvent la moitié du temps sur la première partie.</div></div>
+    <div class="cc" data-e="📝"><div class="cn">Conseil 03</div><div class="ct">Rédiger sur le sujet à trous</div><div class="cb">Tu répondras directement sur le <strong>sujet imprimé</strong> qu'on te donne. Chaque étape de ton raisonnement doit être écrite. Note les valeurs mesurées avec leurs unités. Même si la manip rate, un raisonnement clair donne des points. Schématise les montages avec des légendes.</div></div>
+    <div class="cc" data-e="🧪"><div class="cn">Conseil 04</div><div class="ct">Automatiser les gestes clés</div><div class="cb">Les gestes qui doivent être <strong>automatiques</strong> : pipetter proprement, rincer la burette, faire le zéro du spectrophotomètre, monter un circuit électrique simple. Une minute gagnée sur un geste = une minute pour raisonner. Entraîne-toi en classe.</div></div>
+    <div class="cc" data-e="💻"><div class="cn">Conseil 05</div><div class="ct">Python : compléter, jamais créer</div><div class="cb">On ne te demande <strong>jamais d'écrire un programme de zéro</strong>. Tu complètes un code avec les lignes manquantes. Identifie ce que fait le programme, repère les variables existantes, écris la ligne logiquement manquante. Respecte l'indentation.</div></div>
+    <div class="cc" data-e="📈"><div class="cn">Conseil 06</div><div class="ct">Graphes : titre + unités = points offerts</div><div class="cb">Sur <strong>Atelier Scientifique</strong> : titre, axes avec unités, légende. Pour une régression linéaire, lis l'équation de la droite et relie le coefficient directeur aux grandeurs physiques. Ne jamais tracer un graphe sans l'exploiter.</div></div>
+    <div class="cc" data-e="📋"><div class="cn">Conseil 07</div><div class="ct">Exploiter les documents ressource</div><div class="cb">Le sujet contient toujours des <strong>documents ressource</strong> (données, formules, protocoles). Lis-les attentivement avant d'improviser. La réponse est souvent dans le document. Le vocabulaire exact du matériel y figure aussi.</div></div>
+    <div class="cc" data-e="🛡️"><div class="cn">Conseil 08</div><div class="ct">Sécurité : points offerts</div><div class="cb">Pictogrammes, EPI, précautions — ce sont souvent des points <strong>faciles</strong> que tout le monde néglige. Apprends les 6 pictogrammes principaux et les équipements associés. Une réponse sur la sécurité peut te faire gagner des points sans manipuler.</div></div>
+    <div class="cc" data-e="✅"><div class="cn">Conseil 09</div><div class="ct">Valider = compétence à ne pas négliger</div><div class="cb">Quand tu obtiens un résultat, compare-le à la valeur attendue. Calcule l'<strong>écart relatif</strong>. Une phrase du type « la valeur est cohérente car l'écart est inférieur à 5% » vaut des points sur la compétence Valider/Communiquer.</div></div>
+    <div class="cc" data-e="🎓"><div class="cn">Conseil 10</div><div class="ct">Réviser avec les vrais sujets</div><div class="cb">Fais au moins <strong>5 à 8 sujets complets</strong> avant l'épreuve. Regarde les corrections vidéo eprofs.fr. Revois tes erreurs plutôt que d'accumuler des sujets. Cible les thèmes fréquents : dissolution, titrages, Python, tableur.</div></div>
+  </div>
+
+  <div class="alert ag">
+    <div class="alert-t">🏆 Formules indispensables (avec KaTeX)</div>
+    <ul>
+      <li>Beer-Lambert : $A = \varepsilon \cdot l \cdot C$</li>
+      <li>Titrage : $n_{\text{titrant}} \times V_{\text{éq}} = n_{\text{titré}}$</li>
+      <li>Dilution : $C_M V_M = C_F V_F$</li>
+      <li>Dissolution : $n = C \cdot V \;;\; m = n \cdot M$</li>
+      <li>Conjugaison (lentilles) : $\frac{1}{\overline{SA'}} - \frac{1}{\overline{SA}} = \frac{1}{f'}$</li>
+      <li>Diffraction : $a \sin\theta \approx \lambda \;$ (fente) $\;\Rightarrow\; L = \frac{2\lambda D}{a}$</li>
+      <li>Condensateur : $\tau = RC \;;\; U_C(t)=E\!\left(1-e^{-t/\tau}\right)$</li>
+      <li>Énergie mécanique : $E_m = E_c + E_{pp} = \tfrac{1}{2}mv^2 + mgh$</li>
+      <li>Rendement : $\eta = \frac{P_{\text{utile}}}{P_{\text{fournie}}} \times 100\%$</li>
+      <li>Électrolyse : $Q = I \cdot t \;;\; m = \frac{M \cdot Q}{n_e \cdot F}$ avec $F \approx 96\,500\ \text{C/mol}$</li>
+    </ul>
+  </div>
+
+  <div style="margin-top:28px"><div class="thm-lbl">Planning de révision</div>
+    <div style="background:var(--surf);border:1px solid var(--bord);border-radius:13px;padding:24px 24px 6px;margin-top:14px">
+      <div class="tl">
+        <div class="tli"><div class="tlt">J-30 à J-21</div><div class="tlti">Techniques de base</div><div class="tld">Dissolution, dilution, titrage colorimétrique, montages électriques simples. Revoir les protocoles types.</div></div>
+        <div class="tli"><div class="tlt">J-21 à J-14</div><div class="tlti">Python &amp; Tableur</div><div class="tld">S'entraîner à compléter des programmes, tracer et exploiter des courbes avec Atelier Scientifique.</div></div>
+        <div class="tli"><div class="tlt">J-14 à J-7</div><div class="tlti">Sujets complets en 1h chrono</div><div class="tld">Faire 4–6 sujets entiers en conditions réelles. Regarder les corrections vidéo eprofs.fr. Analyser ses erreurs.</div></div>
+        <div class="tli"><div class="tlt">J-7 à J-1</div><div class="tlti">Révision ciblée &amp; sécurité</div><div class="tld">Pictogrammes, formules clés, refaire 1–2 sujets courts sur ses points faibles.</div></div>
+        <div class="tli"><div class="tlt">Jour J</div><div class="tlti">Lire tout le sujet d'abord</div><div class="tld">3–4 min de lecture globale, identifier les parties indépendantes. Appeler l'examinateur sans hésiter. Les valeurs « bizarres » sont normales en expérimental.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SAVOIR-FAIRE ══════════ -->
+<div class="sec" id="t-sf">
+  <div class="sec-hd"><div class="sec-icon">🔬</div><div><div class="sec-title">Savoir-faire ECE</div><div class="sec-count">Protocoles étape par étape · formules KaTeX</div></div></div>
+  <div class="alert ai" style="margin-bottom:24px"><div class="alert-t">💡 Atelier Scientifique = logiciel principal</div><p>Ton lycée utilise <strong>Atelier Scientifique</strong> pour les acquisitions, pointages vidéo, graphes et modélisations. Les anciens sujets citent LatisPro/SYSAM SP5 — même logique, interface différente.</p></div>
+
+  <div class="sf-lbl">⚗️ Chimie</div>
+  <div class="sfg">
+
+    <div class="sfc rv"><div class="sfh"><div class="sfcat cy">Chimie · Dissolution</div><div class="sft">Réaliser une dissolution</div><div class="sfd">Préparer une solution de concentration $C$ à partir d'un solide de masse $m$.</div></div>
+    <div class="sfb"><ul class="steps">
+      <li><span class="sn">①</span><span class="st">Faire la <strong>tare</strong> de la capsule de pesée. Peser la masse calculée.</span></li>
+      <li><span class="sn">②</span><span class="st">Introduire dans la fiole jaugée. <strong>Rincer la capsule 3×</strong> à l'eau distillée — récupérer les eaux de rinçage.</span></li>
+      <li><span class="sn">③</span><span class="st">Ajouter de l'eau distillée aux <strong>¾</strong>. Boucher et agiter jusqu'à dissolution totale.</span></li>
+      <li><span class="sn">④</span><span class="st">Compléter <strong>jusqu'au trait de jauge</strong> goutte à goutte. Boucher, retourner 5×.</span></li>
+    </ul>
+    <div class="katex-box">$n = C \cdot V \qquad m = n \cdot M$</div>
+    <div class="warn-box">⚠ Ne jamais peser dans la fiole jaugée. Ne jamais chauffer une fiole jaugée.</div></div></div>
+
+    <div class="sfc rv"><div class="sfh"><div class="sfcat cy">Chimie · Dilution</div><div class="sft">Réaliser une dilution</div><div class="sfd">Préparer une solution fille $C_F$ à partir d'une solution mère $C_M$.</div></div>
+    <div class="sfb"><ul class="steps">
+      <li><span class="sn">①</span><span class="st">Calculer $V_M = \dfrac{C_F \cdot V_F}{C_M}$.</span></li>
+      <li><span class="sn">②</span><span class="st">Prélever $V_M$ avec une <strong>pipette jaugée</strong> (jamais une éprouvette).</span></li>
+      <li><span class="sn">③</span><span class="st">Introduire dans la fiole $V_F$. Eau distillée aux ¾, agiter.</span></li>
+      <li><span class="sn">④</span><span class="st">Compléter jusqu'au <strong>trait de jauge</strong>, boucher, retourner.</span></li>
+    </ul>
+    <div class="katex-box">$C_M V_M = C_F V_F \qquad F = \dfrac{C_M}{C_F} = \dfrac{V_F}{V_M}$</div>
+    <div class="tip-box">💡 Si $V_M$ ne correspond pas à une pipette jaugée standard → pipette graduée.</div></div></div>
+
+    <div class="sfc rv"><div class="sfh"><div class="sfcat cy">Chimie · Titrage colorimétrique</div><div class="sft">Dosage colorimétrique</div><div class="sfd">Repérer l'équivalence par changement de couleur d'un indicateur coloré.</div></div>
+    <div class="sfb"><ul class="steps">
+      <li><span class="sn">①</span><span class="st"><strong>Préparer la burette</strong> : rincer avec le titrant, remplir au-dessus du zéro, chasser la bulle d'air dans le bec, ajuster au zéro.</span></li>
+      <li><span class="sn">②</span><span class="st">Prélever la solution titrée à la <strong>pipette jaugée</strong>. Ajouter quelques gouttes d'indicateur coloré.</span></li>
+      <li><span class="sn">③</span><span class="st">Verser rapidement jusqu'à 2 mL avant l'équivalence estimée, puis <strong>goutte à goutte</strong>.</span></li>
+      <li><span class="sn">④</span><span class="st">Repérer le changement de couleur <strong>persistant</strong>. Lire $V_{\text{éq}}$ au bas du ménisque.</span></li>
+    </ul>
+    <div class="katex-box">$n_{\text{titrant}} \times V_{\text{éq}} = n_{\text{titré}} \quad (\text{stœchiométrie})$</div>
+    <div class="tip-box">💡 Indicateurs courants : hélianthine (3–4,5), BBT (6–7,6), phénolphtaléine (8,2–10).</div></div></div>
+
+    <div class="sfc rv"><div class="sfh"><div class="sfcat cy">Chimie · Titrage conductimétrique</div><div class="sft">Dosage conductimétrique</div><div class="sfd">Repérer l'équivalence par le croisement de deux droites sur le graphe $\sigma = f(V)$.</div></div>
+    <div class="sfb"><ul class="steps">
+      <li><span class="sn">①</span><span class="st">Ajouter la solution titrante par paliers de 1 à 2 mL. Mesurer la conductivité $\sigma$ après chaque ajout.</span></li>
+      <li><span class="sn">②</span><span class="st">Saisir les couples $(V, \sigma)$ dans <strong>Atelier Scientifique</strong>. Tracer $\sigma = f(V)$.</span></li>
+      <li><span class="sn">③</span><span class="st">Modéliser les deux segments de droite. Lire $V_{\text{éq}}$ à leur <strong>intersection</strong>.</span></li>
+    </ul>
+    <div class="katex-box">$\sigma = k \cdot C \quad (\text{loi de Kohlrausch})$</div>
+    <div class="tip-box">💡 La dilution doit être négligeable ($V_{\text{titrant}} \ll V_{\text{solution}}$) pour avoir deux droites nettes.</div></div></div>
+
+    <div class="sfc rv"><div class="sfh"><div class="sfcat cy">Chimie · Cinétique</div><div class="sft">Suivi cinétique spectrophotométrique</div><div class="sfd">Mesurer $A(t)$ pour suivre l'avancement d'une réaction lente avec une espèce colorée.</div></div>
+    <div class="sfb"><ul class="steps">
+      <li><span class="sn">①</span><span class="st">Régler $\lambda$ au <strong>maximum d'absorption</strong>. Zéro avec le solvant pur.</span></li>
+      <li><span class="sn">②</span><span class="st">Mélanger les réactifs sauf le dernier. Introduire le dernier et <strong>déclencher simultanément le chronomètre</strong>.</span></li>
+      <li><span class="sn">③</span><span class="st">Attendre 1–2 s, prélever un échantillon dans la cuve. Mesurer $A$ à intervalles réguliers.</span></li>
+      <li><span class="sn">④</span><span class="st">Tracer $A = f(t)$ dans Atelier Scientifique. Identifier $t_{1/2}$.</span></li>
+    </ul>
+    <div class="katex-box">$A = \varepsilon \cdot l \cdot C \quad (\text{Beer-Lambert}) \qquad t_{1/2}: x(t_{1/2})=\frac{x_{\max}}{2}$</div></div></div>
+
+    <div class="sfc rv"><div class="sfh"><div class="sfcat cy">Chimie · Dosage par étalonnage</div><div class="sft">Dosage spectrophotométrique par étalonnage</div><div class="sfd">Déterminer $C_{\text{inconnue}}$ à partir d'une gamme étalon et de la loi de Beer-Lambert.</div></div>
+    <div class="sfb"><ul class="steps">
+      <li><span class="sn">①</span><span class="st">Préparer 4–5 solutions étalons de concentrations connues par dilutions.</span></li>
+      <li><span class="sn">②</span><span class="st">Régler $\lambda$ au maximum d'absorption. Zéro avec le solvant. Mesurer $A$ pour chaque étalon puis pour l'inconnu.</span></li>
+      <li><span class="sn">③</span><span class="st">Tracer $A = f(C)$ dans Atelier Scientifique. Modéliser (droite). Lire $C_{\text{inconnue}}$.</span></li>
+    </ul>
+    <div class="katex-box">$A = \varepsilon \cdot l \cdot C$</div>
+    <div class="warn-box">⚠ Si $A_{\text{inconnue}}$ est hors gamme → diluer la solution inconnue et recommencer.</div></div></div>
+
+    <div class="sfc rv"><div class="sfh"><div class="sfcat cy">Chimie · Synthèse</div><div class="sft">CCM — Chromatographie sur couche mince</div><div class="sfd">Identifier des espèces chimiques ou suivre l'avancement d'une réaction.</div></div>
+    <div class="sfb"><ul class="steps">
+      <li><span class="sn">①</span><span class="st">Tracer le front de dépôt au <strong>crayon</strong> à 1 cm du bord inférieur. Ne pas abîmer la silice.</span></li>
+      <li><span class="sn">②</span><span class="st">Dépôts <strong>petits et concentrés</strong> (pique apéritif). Changer de pique entre chaque dépôt.</span></li>
+      <li><span class="sn">③</span><span class="st">Placer dans cuve <strong>saturée</strong> en éluant. Ne pas bouger. Niveaux d'éluant : 0,5 cm max.</span></li>
+      <li><span class="sn">④</span><span class="st">Sortir quand le front est à 1 cm du bord. Marquer le <strong>front solvant</strong> immédiatement. Sécher.</span></li>
+      <li><span class="sn">⑤</span><span class="st">Révéler sous <strong>lampe UV</strong>. Entourer les taches au crayon.</span></li>
+    </ul>
+    <div class="katex-box">$R_f = \dfrac{d_{\text{tache}}}{d_{\text{front solvant}}}$</div>
+    <div class="tip-box">💡 Suivi cinétique CCM : faire une <strong>trempe</strong> (bain glace) pour stopper la réaction avant le prélèvement.</div></div></div>
+
+    <div class="sfc rv"><div class="sfh"><div class="sfcat cy">Chimie · Synthèse organique</div><div class="sft">Chauffage à reflux</div><div class="sfd">Accélérer une réaction par chauffage sans perdre les réactifs volatils.</div></div>
+    <div class="sfb"><ul class="steps">
+      <li><span class="sn">①</span><span class="st">Monter le réfrigérant à eau : alimentation par le <strong>bas</strong>, sortie par le haut.</span></li>
+      <li><span class="sn">②</span><span class="st">Mettre en marche l'eau <strong>avant</strong> le chauffage.</span></li>
+      <li><span class="sn">③</span><span class="st">Chauffer progressivement. Observer le retour des condensats dans le ballon.</span></li>
+      <li><span class="sn">④</span><span class="st">Arrêter le chauffage. Laisser les vapeurs se condenser, <strong>puis</strong> couper l'eau du réfrigérant.</span></li>
+    </ul>
+    <div class="warn-box">⚠ Ne jamais couper l'eau avant le chauffage. Ne jamais fermer le système hermétiquement.</div></div></div>
+
+    <div class="sfc rv"><div class="sfh"><div class="sfcat cy">Chimie · Synthèse organique</div><div class="sft">Extraction liquide-liquide (ampoule à décanter)</div><div class="sfd">Extraire un produit entre deux phases non miscibles.</div></div>
+    <div class="sfb"><ul class="steps">
+      <li><span class="sn">①</span><span class="st">Introduire le mélange + solvant extracteur dans l'ampoule. Boucher.</span></li>
+      <li><span class="sn">②</span><span class="st">Agiter doucement. <strong>Dégazer immédiatement</strong> : ouvrir le robinet vers le bas, loin des flammes. Répéter 4–5×.</span></li>
+      <li><span class="sn">③</span><span class="st">Laisser décanter. Identifier les phases par leur <strong>densité</strong>.</span></li>
+      <li><span class="sn">④</span><span class="st">Écouler la phase inférieure par le robinet. Récupérer la phase supérieure par le haut.</span></li>
+      <li><span class="sn">⑤</span><span class="st">Sécher sur sulfate de magnésium anhydre. Filtrer.</span></li>
+    </ul>
+    <div class="warn-box">⚠ Tenir le bouchon fermement. La surpression au dégazage peut l'éjecter.</div></div></div>
+
+    <div class="sfc rv"><div class="sfh"><div class="sfcat cy">Chimie · Électrochimie</div><div class="sft">Électrolyse</div><div class="sfd">Forcer une réaction chimique non spontanée par passage de courant.</div></div>
+    <div class="sfb"><ul class="steps">
+      <li><span class="sn">①</span><span class="st">Monter le circuit : générateur → ampèremètre en série → cuve. Voltmètre en <strong>dérivation</strong>.</span></li>
+      <li><span class="sn">②</span><span class="st">Borne $+$ du générateur → <strong>anode</strong> (oxydation). Borne $-$ → <strong>cathode</strong> (réduction).</span></li>
+      <li><span class="sn">③</span><span class="st">Régler $I$ selon les consignes. Déclencher le chronomètre.</span></li>
+      <li><span class="sn">④</span><span class="st">Mesurer $I$ et $t$. Calculer $Q = I \cdot t$, puis $m$ déposée.</span></li>
+    </ul>
+    <div class="katex-box">$Q = I \cdot t \qquad m = \dfrac{M \cdot Q}{n_e \cdot F} \qquad F \approx 96\,500\ \text{C/mol}$</div></div></div>
+
+    <div class="sfc rv"><div class="sfh"><div class="sfcat cy">Chimie · Synthèse</div><div class="sft">Filtration sous vide (Büchner)</div><div class="sfd">Séparer un solide de son solvant après synthèse.</div></div>
+    <div class="sfb"><ul class="steps">
+      <li><span class="sn">①</span><span class="st">Placer le papier filtre. <strong>Humecter</strong> avec le solvant pour le plaquer sur la sole perforée.</span></li>
+      <li><span class="sn">②</span><span class="st">Mettre les cristaux en <strong>suspension</strong> (mouvement circulaire du bécher) avant de verser.</span></li>
+      <li><span class="sn">③</span><span class="st">Allumer la <strong>trompe à eau</strong>. Verser progressivement le mélange.</span></li>
+      <li><span class="sn">④</span><span class="st">Rincer les cristaux avec le <strong>minimum de solvant froid</strong>.</span></li>
+      <li><span class="sn">⑤</span><span class="st">Couper la trompe <strong>après</strong> avoir débranché (évite les retours d'eau).</span></li>
+    </ul>
+    <div class="ok-box">✅ Rendement : $\eta = \dfrac{m_{\text{exp}}}{m_{\text{théorique}}} \times 100\%$</div></div></div>
+
+    <div class="sfc rv"><div class="sfh"><div class="sfcat cy">Chimie · Verrerie</div><div class="sft">Choisir la bonne verrerie</div><div class="sfd">Règle : les chiffres significatifs du volume dans le protocole te guident.</div></div>
+    <div class="sfb"><ul class="steps">
+      <li><span class="sn">🔵</span><span class="st"><strong>Fiole jaugée</strong> : mesure très précise à un volume fixe. Pour préparer une solution.</span></li>
+      <li><span class="sn">🔵</span><span class="st"><strong>Pipette jaugée</strong> : prélèvement précis. Ex : "10,0 mL" → pipette 10 mL.</span></li>
+      <li><span class="sn">🟡</span><span class="st"><strong>Pipette graduée</strong> : volume intermédiaire non standard. Ex : "7,5 mL".</span></li>
+      <li><span class="sn">🟡</span><span class="st"><strong>Éprouvette graduée</strong> : volume approximatif. Ex : "100 mL" sans décimale.</span></li>
+      <li><span class="sn">⛔</span><span class="st"><strong>Bécher / Erlenmeyer</strong> : jamais pour mesurer un volume. Juste pour contenir.</span></li>
+    </ul>
+    <div class="tip-box">💡 "Prélever 10,0 mL" → pipette jaugée. "Ajouter environ 100 mL" → éprouvette.</div></div></div>
+
+  </div><!-- end chimie sfg -->
+
+  <div class="sf-lbl">⚡ Physique</div>
+  <div class="sfg">
+
+    <div class="sfc rv"><div class="sfh"><div class="sfcat cb2">Physique · Optique</div><div class="sft">Distance focale d'une lentille</div><div class="sfd">Méthodes : directe, Silbermann, Bessel, auto-collimation.</div></div>
+    <div class="sfb"><ul class="steps">
+      <li><span class="sn">①</span><span class="st"><strong>Méthode directe</strong> : source lointaine. $f' \approx$ distance lentille–écran quand l'image est nette.</span></li>
+      <li><span class="sn">②</span><span class="st"><strong>Silbermann</strong> : $D = 4f'$. Trouver la position unique où l'image nette a la même taille que l'objet. $f' = D/4$.</span></li>
+      <li><span class="sn">③</span><span class="st"><strong>Bessel</strong> : $D$ fixe, deux positions donnent une image nette. $f' = \frac{D^2 - d^2}{4D}$ avec $d$ la distance entre les deux positions.</span></li>
+      <li><span class="sn">④</span><span class="st">Répéter 5× et prendre la moyenne pour réduire les erreurs de lecture.</span></li>
+    </ul>
+    <div class="katex-box">$\frac{1}{\overline{SA'}} - \frac{1}{\overline{SA}} = \frac{1}{f'} \quad (\text{relation de conjugaison})$</div></div></div>
+
+    <div class="sfc rv"><div class="sfh"><div class="sfcat cb2">Physique · Optique</div><div class="sft">Diffraction laser (fente, fil, cheveu)</div><div class="sfd">Mesurer une dimension sub-millimétrique par la figure de diffraction.</div></div>
+    <div class="sfb"><ul class="steps">
+      <li><span class="sn">①</span><span class="st">Aligner laser → obstacle → écran. <strong>Maximiser $D$</strong> (éloigner l'écran au maximum).</span></li>
+      <li><span class="sn">②</span><span class="st">Mesurer $L$ = largeur de la tache centrale : entre les <em>milieux des deux minima</em> de part et d'autre. Mesurer $n \cdot L$, diviser par $n$.</span></li>
+      <li><span class="sn">③</span><span class="st">Calculer $a$ (largeur fente ou diamètre fil).</span></li>
+    </ul>
+    <div class="katex-box">$L = \dfrac{2\lambda D}{a} \implies a = \dfrac{2\lambda D}{L}$</div>
+    <div class="warn-box">⚠ $D$ = distance obstacle–écran, PAS laser–écran. $\lambda_{\text{rouge}} \approx 632\ \text{nm}$, $\lambda_{\text{vert}} \approx 532\ \text{nm}$.</div></div></div>
+
+    <div class="sfc rv"><div class="sfh"><div class="sfcat cb2">Physique · Optique</div><div class="sft">Interférences (fentes de Young)</div><div class="sfd">Mesurer l'interfrange et en déduire $\lambda$ ou $d$.</div></div>
+    <div class="sfb"><ul class="steps">
+      <li><span class="sn">①</span><span class="st">Placer laser → fentes de Young → écran. <strong>Maximiser $D$</strong>.</span></li>
+      <li><span class="sn">②</span><span class="st">Mesurer $n$ interfranges avec une règle (ou photo étalonnée dans Atelier Scientifique). Diviser par $n$.</span></li>
+      <li><span class="sn">③</span><span class="st">Appliquer la formule. Pour maximiser $i$ : augmenter $D$ ou choisir les fentes avec le plus petit $d$.</span></li>
+    </ul>
+    <div class="katex-box">$i = \dfrac{\lambda \cdot D}{d}$</div>
+    <div class="tip-box">💡 Pour mesurer $d$, utiliser SalsaJ ou Atelier Scientifique sur une photo étalonnée.</div></div></div>
+
+    <div class="sfc rv"><div class="sfh"><div class="sfcat cb2">Physique · Mécanique</div><div class="sft">Pointage vidéo — Atelier Scientifique</div><div class="sfd">Analyser le mouvement image par image pour extraire $x(t)$, $y(t)$, $v$, $a$.</div></div>
+    <div class="sfb"><ul class="steps">
+      <li><span class="sn">①</span><span class="st">Caméra <strong>perpendiculaire</strong> au plan du mouvement. Étalon de longueur visible dans le champ.</span></li>
+      <li><span class="sn">②</span><span class="st">Atelier Scientifique : ouvrir la vidéo → <strong>définir l'étalon</strong> (cliquer sur les 2 extrémités, saisir la longueur réelle en cm).</span></li>
+      <li><span class="sn">③</span><span class="st"><strong>Pointer</strong> l'objet image par image. La 1ère image pointée peut ne pas être la 1ère image de la vidéo — naviguer d'abord.</span></li>
+      <li><span class="sn">④</span><span class="st">Atelier Scientifique calcule $x(t)$, $y(t)$. Dériver → $v_x$, $v_y$ → $a_x$, $a_y$.</span></li>
+      <li><span class="sn">⑤</span><span class="st">Dans le tableur intégré : $v^2 = v_x^2 + v_y^2$, $E_c = \frac{1}{2}mv^2$, $E_{pp} = mgy$, $E_m = E_c + E_{pp}$.</span></li>
+    </ul>
+    <div class="tip-box">💡 Pour 2 mobiles : pointer le 1er entièrement, puis « nouvelle étude » pour le 2ème.</div></div></div>
+
+    <div class="sfc rv"><div class="sfh"><div class="sfcat cb2">Physique · Électricité</div><div class="sft">Charge/décharge condensateur RC</div><div class="sfd">Acquérir $U_C(t)$ et mesurer la constante de temps $\tau$.</div></div>
+    <div class="sfb"><ul class="steps">
+      <li><span class="sn">①</span><span class="st">Monter le circuit RC série. Sondes d'<strong>Atelier Scientifique</strong> aux bornes du condensateur (en dérivation).</span></li>
+      <li><span class="sn">②</span><span class="st">Durée d'acquisition ≈ $5\tau$ estimé. Déclencher et basculer l'interrupteur.</span></li>
+      <li><span class="sn">③</span><span class="st">Lire $\tau$ : charge → $t$ pour $U_C = 0{,}63 \cdot E$ ; décharge → $t$ pour $U_C = 0{,}37 \cdot E$.</span></li>
+      <li><span class="sn">④</span><span class="st">Modéliser par ajustement exponentiel dans Atelier Scientifique. Vérifier $\tau = RC$.</span></li>
+    </ul>
+    <div class="katex-box">$\tau = RC \qquad U_C(t) = E\!\left(1 - e^{-t/\tau}\right) \; \text{(charge)}$</div></div></div>
+
+    <div class="sfc rv"><div class="sfh"><div class="sfcat cb2">Physique · Ondes</div><div class="sft">Analyse spectrale d'un son</div><div class="sfd">Mesurer la fréquence fondamentale et les harmoniques.</div></div>
+    <div class="sfb"><ul class="steps">
+      <li><span class="sn">①</span><span class="st">Brancher le micro. Paramétrer Atelier Scientifique : 10 périodes estimées, fréquence d'échantillonnage > $20f$.</span></li>
+      <li><span class="sn">②</span><span class="st">Jouer le son à 1–2 cm du micro. Déclencher <strong>une seule fois</strong>.</span></li>
+      <li><span class="sn">③</span><span class="st">Mesurer $T$ sur plusieurs périodes avec le réticule (ex : $5T$). Diviser par 5. Calculer $f = 1/T$.</span></li>
+      <li><span class="sn">④</span><span class="st">Faire l'<strong>analyse de Fourier</strong> : fondamental = 1er pic à partir de la gauche.</span></li>
+    </ul>
+    <div class="katex-box">$f = \dfrac{1}{T} \quad (T \text{ en secondes !}) \qquad f_n = n \cdot f_1$</div>
+    <div class="warn-box">⚠ Ne pas garder le doigt sur le déclenchement → acquisition infinie du silence.</div></div></div>
+
+    <div class="sfc rv"><div class="sfh"><div class="sfcat cb2">Physique · Énergie</div><div class="sft">Rendement énergétique</div><div class="sfd">Panneau solaire, moteur, pile — calculer $\eta$ et commenter les pertes.</div></div>
+    <div class="sfb"><ul class="steps">
+      <li><span class="sn">①</span><span class="st">Mesurer $P_{\text{fournie}}$ : irradiance × surface, ou $U \cdot I$ du générateur.</span></li>
+      <li><span class="sn">②</span><span class="st">Mesurer $P_{\text{utile}}$ : $U \cdot I$ de la charge, $mgh/t$, etc.</span></li>
+      <li><span class="sn">③</span><span class="st">Pour PV : tracer $P = f(U)$ dans Atelier Scientifique. Repérer le <strong>point de puissance max</strong>.</span></li>
+      <li><span class="sn">④</span><span class="st">Commenter : $\eta < 100\%$ toujours (pertes thermiques, frottements…).</span></li>
+    </ul>
+    <div class="katex-box">$\eta = \dfrac{P_{\text{utile}}}{P_{\text{fournie}}} \times 100\%$</div></div></div>
+
+    <div class="sfc rv"><div class="sfh"><div class="sfcat cb2">Physique · Thermodynamique</div><div class="sft">Calorimétrie</div><div class="sfd">Déterminer une capacité thermique ou une chaleur échangée.</div></div>
+    <div class="sfb"><ul class="steps">
+      <li><span class="sn">①</span><span class="st">Mesurer $T_i$ du calorimètre avec une sonde PT100 branchée à Atelier Scientifique.</span></li>
+      <li><span class="sn">②</span><span class="st">Introduire rapidement le corps chaud (ou froid). Fermer et agiter.</span></li>
+      <li><span class="sn">③</span><span class="st">Attendre l'équilibre thermique. Lire $T_f$ (plateau sur $T = f(t)$).</span></li>
+      <li><span class="sn">④</span><span class="st">Appliquer le bilan : somme des transferts thermiques = 0.</span></li>
+    </ul>
+    <div class="katex-box">$m_1 c_1 (T_f - T_1) + (m_2 c_2 + C)(T_f - T_2) = 0$</div>
+    <div class="tip-box">💡 $C$ = valeur en eau du calorimètre (donnée dans le sujet ou à mesurer au préalable).</div></div></div>
+
+  </div><!-- end physique sfg -->
+
+  <div class="sf-lbl">💻 Numérique — Atelier Scientifique &amp; Python</div>
+  <div class="sfg">
+
+    <div class="sfc rv"><div class="sfh"><div class="sfcat cv">Numérique · Atelier Scientifique</div><div class="sft">Fonctions essentielles</div><div class="sfd">Logiciel principal de ton lycée pour acquisitions, graphes et pointage vidéo.</div></div>
+    <div class="sfb"><ul class="steps">
+      <li><span class="sn">①</span><span class="st"><strong>Acquisition</strong> : brancher les sondes → paramétrer durée + fréquence d'échantillonnage → Lancer.</span></li>
+      <li><span class="sn">②</span><span class="st"><strong>Graphe</strong> : saisir données → Insérer graphe → ajouter <em>titre</em>, <em>axes avec unités</em>, <em>légende</em>.</span></li>
+      <li><span class="sn">③</span><span class="st"><strong>Modélisation</strong> : clic droit sur courbe → "Ajuster" → choisir modèle (linéaire, expo, sinus). Lire les coefficients.</span></li>
+      <li><span class="sn">④</span><span class="st"><strong>Dérivée</strong> : Traitement → Dérivée. Obtenir $v = dx/dt$, $a = dv/dt$.</span></li>
+      <li><span class="sn">⑤</span><span class="st"><strong>Réticule</strong> : lire les coordonnées exactes d'un point. Mesurer durées, périodes, amplitudes.</span></li>
+    </ul>
+    <div class="warn-box">⚠ Un graphe sans titre + sans unités = zéro sur la compétence Communiquer.</div></div></div>
+
+    <div class="sfc rv"><div class="sfh"><div class="sfcat cv">Numérique · Python</div><div class="sft">Compléter un programme Python</div><div class="sfd">À l'ECE on ne crée jamais un programme de zéro. On complète des lignes manquantes.</div></div>
+    <div class="sfb"><ul class="steps">
+      <li><span class="sn">①</span><span class="st"><strong>Lire tout le programme</strong> avant d'écrire quoi que ce soit. Comprendre le but.</span></li>
+      <li><span class="sn">②</span><span class="st">Repérer les variables déjà définies et les commentaires (#) qui indiquent ce qui manque.</span></li>
+      <li><span class="sn">③</span><span class="st">Écrire la ligne manquante en respectant l'<strong>indentation</strong> (4 espaces dans les boucles).</span></li>
+      <li><span class="sn">④</span><span class="st">Vérifier les noms de variables et unités dans la suite du programme.</span></li>
+    </ul>
+    <div style="background:rgba(255,255,255,.04);border:1px solid var(--bord);border-radius:7px;padding:10px 13px;margin-top:10px;font-family:'DM Mono',monospace;font-size:12px;line-height:1.9">
+      <span style="color:var(--muted)"># Fonctions Python ECE à connaître</span><br>
+      <span style="color:var(--b)">import</span> numpy <span style="color:var(--b)">as</span> np &nbsp;<span style="color:var(--b)">import</span> matplotlib.pyplot <span style="color:var(--b)">as</span> plt<br>
+      np.<span style="color:var(--y)">array</span>([...]) &nbsp; np.<span style="color:var(--y)">mean</span>(tab) &nbsp; np.<span style="color:var(--y)">polyfit</span>(x,y,<span style="color:var(--o)">1</span>)<br>
+      plt.<span style="color:var(--y)">plot</span>(x,y) &nbsp; plt.<span style="color:var(--y)">xlabel</span>(<span style="color:var(--g)">"t (s)"</span>) &nbsp; plt.<span style="color:var(--y)">show</span>()
+    </div></div></div>
+
+  </div><!-- end num sfg -->
+
+  <div class="sf-lbl">🛡️ Sécurité</div>
+  <div class="sfg">
+    <div class="sfc rv"><div class="sfh"><div class="sfcat cbo">Chimie + Physique · Sécurité</div><div class="sft">Pictogrammes &amp; EPI</div><div class="sfd">Points souvent offerts et rarement révisés. À connaître par cœur.</div></div>
+    <div class="sfb"><ul class="steps">
+      <li><span class="sn">🔥</span><span class="st"><strong>Inflammable</strong> — éloigner des sources de chaleur et d'étincelles.</span></li>
+      <li><span class="sn">☠</span><span class="st"><strong>Toxique / Très toxique</strong> — éviter tout contact, travailler sous hotte.</span></li>
+      <li><span class="sn">⚠</span><span class="st"><strong>Nocif / Irritant</strong> — gants et lunettes. Éviter l'inhalation.</span></li>
+      <li><span class="sn">🧪</span><span class="st"><strong>Corrosif</strong> — blouse, gants nitrile, lunettes. Rincer abondamment en cas de contact.</span></li>
+      <li><span class="sn">💥</span><span class="st"><strong>Comburant</strong> — séparer des matières inflammables.</span></li>
+      <li><span class="sn">🌿</span><span class="st"><strong>Dangereux pour l'environnement</strong> — ne pas jeter à l'égout.</span></li>
+    </ul>
+    <div class="ok-box">EPI toujours : blouse fermée · lunettes · gants nitrile adaptés</div></div></div>
+  </div>
+
+</div><!-- end t-sf -->
+
+</div><!-- end wrap -->
+
+<div class="footer">
+  Données issues de eprofs.fr · ECE 2026 · 90 sujets Physique-Chimie Terminale<br>
+  Les corrections vidéo d'eprofs.fr ne sont pas officielles — les valeurs expérimentales peuvent varier.
+</div>
+
+<script>
+const B='https://eprofs.fr/wp-content/uploads/2026/03/';
+const Y='https://youtu.be/';
+const subjects=[
+  {id:'PC01',title:'Percarbonate de sodium',type:'chimie',theme:'titrage',tags:['Dissolution','Titrage colorimétrique','Titrage pH-métrique','Python'],pdf:B+'ece_26_pc_1.pdf',yt:[{l:'Correction',u:Y+'gUwoJJt1SuU'},{l:'Dissolution',u:Y+'VO3LnyjCS4Y'},{l:'Titrage colorimétrique',u:Y+'dQNsC3M-nTU'}]},
+  {id:'PC02',title:'Constante d\'Avogadro',type:'chimie',theme:'electrochimie',tags:['Pile de concentration','Mesure tension à vide'],pdf:B+'ece_26_pc_2.pdf',yt:[{l:'Correction',u:Y+'7AQ4DryhGPM'}]},
+  {id:'PC03',title:'Titrage au curcuma',type:'chimie',theme:'titrage',tags:['Dilution','Python','Titrage colorimétrique'],pdf:B+'ece_26_pc_3.pdf',yt:[{l:'Correction',u:Y+'eszvntG0ScI'},{l:'Dilution',u:Y+'PTGqcaHo5us'}]},
+  {id:'PC04',title:'Approvisionnement en énergie',type:'physique',theme:'energie',tags:['Cellule photovoltaïque','Graphe P=f(U)','Tableur grapheur','Rendement'],pdf:B+'ece_26_pc_4.pdf',yt:[{l:'Correction',u:Y+'F_g9PGSEItM'}]},
+  {id:'PC05',title:'Anode sacrificielle',type:'chimie',theme:'electrochimie',tags:['Dissolution','Piles (2 montages)'],pdf:B+'ece_26_pc_5.pdf',yt:[{l:'Correction',u:Y+'3Ji8h27oMqI'},{l:'Fonctionnement pile',u:Y+'lKZDEPkL5FU'}]},
+  {id:'PC06',title:'Capteur capacitif',type:'physique',theme:'electricite',tags:['Mesure capacité','Condensateur Arduino'],pdf:B+'ece_26_pc_6.pdf',yt:[]},
+  {id:'PC07',title:'Poissons de rivière',type:'chimie',theme:'titrage',tags:['Dilution','Titrage colorimétrique'],pdf:B+'ece_26_pc_7-1.pdf',yt:[{l:'Correction',u:Y+'z4HwCjwHbpo'}]},
+  {id:'PC08',title:'Scorpion',type:'chimie',theme:'synthese',tags:['Synthèse bain marie','Filtration','Dissolution','Lampe UV'],pdf:B+'ece_26_pc_8-1.pdf',yt:[{l:'Correction',u:Y+'d_uTkv3_724'}]},
+  {id:'PC09',title:'Volant de badminton',type:'physique',theme:'mecanique',tags:['Énergie mécanique','Pointage vidéo','Python'],pdf:B+'ece_26_pc_9.pdf',yt:[{l:'Correction',u:Y+'7Yw8Mrl5nPY'}]},
+  {id:'PC10',title:'Suivi cinétique colorimétrique',type:'chimie',theme:'cinetique',tags:['Suivi cinétique colorimétrique','Tableur grapheur','Cinétique ordre 1'],pdf:B+'ece_26_pc_10.pdf',yt:[{l:'Correction',u:Y+'Tq0IrcoKIPY'}]},
+  {id:'PC11',title:'Hamilton et Doppler',type:'physique',theme:'ondes',tags:['Effet Doppler','Analyse spectrale','Arduino'],pdf:B+'ece_26_pc_11.pdf',yt:[]},
+  {id:'PC12',title:'Auto-catalyse',type:'chimie',theme:'cinetique',tags:['Dilution','Suivi cinétique spectrophotométrie'],pdf:B+'ece_26_pc_12.pdf',yt:[{l:'Correction',u:Y+'A25bhcdLH6Q'},{l:'Dilution',u:Y+'zWmHG6NBS4s'}]},
+  {id:'PC13',title:'Brossage dentaire',type:'chimie',theme:'titrage',tags:['Dilution','Dissolution','Titrage conductimétrique'],pdf:B+'ece_26_pc_-13.pdf',yt:[{l:'Correction',u:Y+'YxDTXDUH3dI'}]},
+  {id:'PC14',title:'Un œuf frais… ou pas',type:'both',theme:'dissolution',tags:['Dissolution','Masse volumique','Poussée d\'Archimède'],pdf:B+'ece_26_pc_14.pdf',yt:[{l:'Correction',u:Y+'Ak7sD_OuhTc'}]},
+  {id:'PC15',title:'Grenadine',type:'chimie',theme:'synthese',tags:['Mesure pH','Extraction solide-liquide','Banc Kofler'],pdf:B+'ece_26_pc_15.pdf',yt:[{l:'Correction',u:Y+'mUt0SgC2b1w'}]},
+  {id:'PC16',title:'Vidéo projecteur de salon',type:'physique',theme:'optique',tags:['Distance focale','Tableur grapheur'],pdf:B+'ece_26_pc_16.pdf',yt:[{l:'Correction',u:Y+'ttlUdST1rLA'}]},
+  {id:'PC17',title:'Acide oxalique',type:'chimie',theme:'titrage',tags:['Dissolution','Titrage colorimétrique','Choix indicateur coloré'],pdf:B+'ece_26_pc_17.pdf',yt:[{l:'Correction',u:Y+'kadNBhapGzM'}]},
+  {id:'PC18',title:'Les phanères',type:'physique',theme:'optique',tags:['Diffraction cheveu'],pdf:B+'ece_26_pc_18.pdf',yt:[{l:'Correction',u:Y+'iSEenSI2ufY'}]},
+  {id:'PC19',title:'Les fontaines de Versailles',type:'physique',theme:'energie',tags:['Débit volumique','Python','Bernoulli'],pdf:B+'ece_26_pc_19.pdf',yt:[{l:'Correction',u:Y+'8iDT8mAOpl0'}]},
+  {id:'PC20',title:'Mise au point',type:'physique',theme:'optique',tags:['Distance focale','Relation de conjugaison','Python'],pdf:B+'ece_26_pc_20.pdf',yt:[{l:'Correction',u:Y+'lkCSKM1H1gU'}]},
+  {id:'PC21',title:'Ferme verticale',type:'physique',theme:'optique',tags:['Arduino','Formation image','Diffraction réseau'],pdf:B+'ece_26_pc_21.pdf',yt:[{l:'Correction',u:Y+'6Ay4cWAYv_M'}]},
+  {id:'PC22',title:'Étalonnage d\'un calorimètre',type:'physique',theme:'energie',tags:['Capacité thermique','Python'],pdf:B+'ece_26_pc_22.pdf',yt:[{l:'Correction',u:Y+'FXHGEmMuukY'}]},
+  {id:'PC23',title:'Une piscine bien entretenue ?',type:'chimie',theme:'electrochimie',tags:['Dissolution','Dilution','Électrolyse','Titrage colorimétrique'],pdf:B+'ece_26_pc_23.pdf',yt:[{l:'Correction',u:Y+'_0vf1cSpIXg'}]},
+  {id:'PC24',title:'Purification d\'un conservateur',type:'chimie',theme:'synthese',tags:['CCM','Recristallisation','Rendement'],pdf:B+'ece_26_pc_24.pdf',yt:[{l:'Rendement',u:Y+'qezpoeX_xQs'},{l:'CCM',u:Y+'IBBC6mMObdE'}]},
+  {id:'PC25',title:'Lunette de Kepler',type:'physique',theme:'optique',tags:['Œil réduit','Distance focale','Lunette astronomique afocale'],pdf:B+'ece_26_pc_25.pdf',yt:[{l:'Lunette afocale',u:Y+'rSeQ7W12Il8'}]},
+  {id:'PC26',title:'Mécanochimie',type:'chimie',theme:'synthese',tags:['Synthèse par broyage','Filtration Büchner','CCM'],pdf:B+'ece_26_pc_-26.pdf',yt:[{l:'Correction',u:Y+'Jzix2eRYYvU'},{l:'CCM',u:Y+'IBBC6mMObdE'}]},
+  {id:'PC27',title:'Film alimentaire',type:'physique',theme:'electricite',tags:['Condensateur plan','Capacité'],pdf:B+'ece_26_pc_27.pdf',yt:[]},
+  {id:'PC28',title:'Un peu de menthe',type:'chimie',theme:'synthese',tags:['Montage à reflux','Ampoule à décanter','Rendement'],pdf:B+'ece_26_pc_enonce_28.pdf',yt:[{l:'Montage reflux',u:Y+'v7s3V8OjZAI'},{l:'Rendement',u:Y+'qezpoeX_xQs'}]},
+  {id:'PC29',title:'Extraction(s) du diiode',type:'chimie',theme:'synthese',tags:['Extraction liquide-liquide','Ampoule à décanter','Dosage spectrophotométrique'],pdf:B+'ece_26_pc_29.pdf',yt:[{l:'Correction',u:Y+'pdFBOncTkU8'},{l:'Ampoule à décanter',u:Y+'uDgojSp5G3o'}]},
+  {id:'PC30',title:'Condensateur artisanal',type:'physique',theme:'electricite',tags:['Charge condensateur','Acquisition','Tableur grapheur'],pdf:B+'ece_26_pc_30.pdf',yt:[]},
+  {id:'PC31',title:'Nettoyage des légumes',type:'chimie',theme:'titrage',tags:['Dilution','Titrage colorimétrique'],pdf:B+'ece_26_pc_31.pdf',yt:[{l:'Correction',u:Y+'dd5ubqxXIvg'}]},
+  {id:'PC32',title:'La pile Volta',type:'physique',theme:'electricite',tags:['Caractéristique U=f(I)','Tableur grapheur'],pdf:B+'ece_26_pc_32.pdf',yt:[{l:'Correction',u:Y+'_bbpEgGew9A'}]},
+  {id:'PC33',title:'Coût de fabrication',type:'chimie',theme:'electrochimie',tags:['Électrolyse','Titrage colorimétrique'],pdf:B+'ece_26_pc_33.pdf',yt:[{l:'Correction',u:Y+'6OjfR7UlQiU'}]},
+  {id:'PC34',title:'Record de plongeon',type:'physique',theme:'mecanique',tags:['Analyse vidéo','Tableur grapheur','Énergie mécanique','Python'],pdf:B+'ece_26_pc_34.pdf',yt:[]},
+  {id:'PC35',title:'Ascenseur à ballasts',type:'physique',theme:'mecanique',tags:['Analyse vidéo','Tableur grapheur','Python'],pdf:B+'ece_26_pc_35-1.pdf',yt:[]},
+  {id:'PC36',title:'Le Benzile',type:'chimie',theme:'synthese',tags:['Montage à reflux','CCM'],pdf:B+'ece_26_pc_36.pdf',yt:[{l:'Correction',u:Y+'gyzZBlOA4wQ'},{l:'Montage reflux',u:Y+'v7s3V8OjZAI'}]},
+  {id:'PC37',title:'Constante de Faraday',type:'chimie',theme:'electrochimie',tags:['Dissolution','Électrolyse','Titrage colorimétrique'],pdf:B+'ece_26_pc_37.pdf',yt:[{l:'Correction',u:Y+'h-ISl7Vn4xM'}]},
+  {id:'PC38',title:'Goûter d\'anniversaire',type:'physique',theme:'energie',tags:['Boyle-Mariotte','Tableur grapheur','Python'],pdf:B+'ece_26_pc_38.pdf',yt:[{l:'Correction',u:Y+'6njvRjQDPqM'}]},
+  {id:'PC39',title:'Le rebond',type:'physique',theme:'mecanique',tags:['Chute libre','Énergie mécanique','Tableur grapheur'],pdf:B+'ece_26_pc_39.pdf',yt:[{l:'Correction',u:Y+'-8AHaB-uac4'}]},
+  {id:'PC40',title:'Une pile au laboratoire',type:'chimie',theme:'electrochimie',tags:['Dissolution','Pile cuivre-zinc'],pdf:B+'ece_26_pc_40.pdf',yt:[{l:'Correction',u:Y+'XAQX2OWWtE0'}]},
+  {id:'PC41',title:'Défibrillateur',type:'physique',theme:'electricite',tags:['Condensateur charge/décharge'],pdf:B+'ece_26_pc_41.pdf',yt:[{l:'Correction',u:Y+'DDX9qVlhGnY'}]},
+  {id:'PC42',title:'Réduisons les décibels',type:'physique',theme:'ondes',tags:['Niveau sonore','Atténuation'],pdf:B+'ece_26_pc_42-1.pdf',yt:[{l:'Correction',u:Y+'318dcOjYqI8'}]},
+  {id:'PC43',title:'Des nitrates dans l\'eau',type:'chimie',theme:'cinetique',tags:['Dilution','Dosage spectrophotométrique'],pdf:B+'ece_26_pc_43.pdf',yt:[{l:'Correction',u:Y+'vEi-UPs94V4'}]},
+  {id:'PC44',title:'Vanilline',type:'chimie',theme:'cinetique',tags:['Mesure pH','Dilution','Dosage spectrophotométrique','Tableur grapheur'],pdf:B+'ece_26_pc_44.pdf',yt:[{l:'Correction',u:Y+'EYzMjrtxRsE'}]},
+  {id:'PC45',title:'Sucre aromatisé à la vanille',type:'chimie',theme:'synthese',tags:['Dissolution','Extraction liquide-liquide','Ampoule à décanter','CCM'],pdf:B+'ece_26_pc_45.pdf',yt:[{l:'Correction',u:Y+'frGJzxY761k'}]},
+  {id:'PC46',title:'Finaliser le protocole',type:'chimie',theme:'synthese',tags:['Montage à reflux','Filtration Büchner','CCM'],pdf:B+'ece_26_pc_46.pdf',yt:[]},
+  {id:'PC47',title:'Viscosimètre',type:'physique',theme:'mecanique',tags:['Masse volumique glycérol','Pointage vidéo','Python'],pdf:B+'ece_26_pc_47.pdf',yt:[{l:'Correction',u:Y+'wSg773y8twc'}]},
+  {id:'PC48',title:'Lunette afocale',type:'physique',theme:'optique',tags:['Distance focale','Montage lunette afocale'],pdf:B+'ece_26_pc_48.pdf',yt:[{l:'Correction',u:Y+'PhERA2lkv-k'}]},
+  {id:'PC49',title:'Ordre de réaction',type:'chimie',theme:'cinetique',tags:['Dilution','Suivi cinétique spectrophotométrie'],pdf:B+'ece_26_pc_49.pdf',yt:[{l:'Correction',u:Y+'QFzWnrQKzD0'}]},
+  {id:'PC50',title:'Distance focale de lentille',type:'physique',theme:'optique',tags:['Méthode Silbermann','Méthode de Bessel'],pdf:B+'ece_26_pc_50.pdf',yt:[{l:'Correction',u:Y+'AdsX12Knb1U'}]},
+  {id:'PC51',title:'Réaction du magnésium',type:'chimie',theme:'cinetique',tags:['Suivi cinétique volume de gaz'],pdf:B+'ece_26_pc_51.pdf',yt:[{l:'Correction',u:Y+'dvQbQ9zmBl8'}]},
+  {id:'PC52',title:'Photographie numérique',type:'physique',theme:'optique',tags:['Diffraction ouverture circulaire','Python'],pdf:B+'ece_26_pc_52.pdf',yt:[{l:'Correction',u:Y+'jSVxjQ4_oCI'}]},
+  {id:'PC53',title:'Protection de l\'aluminium',type:'chimie',theme:'electrochimie',tags:['Électrolyse électrodépôt','Tests ions'],pdf:B+'ece_26_pc_53.pdf',yt:[{l:'Correction',u:Y+'_aGj-FtWDXc'}]},
+  {id:'PC54',title:'Témoins de charge',type:'physique',theme:'electricite',tags:['Charge condensateur','Acquisition','Tableur grapheur'],pdf:B+'ece_26_pc_54.pdf',yt:[]},
+  {id:'PC55',title:'Anti-scorbut',type:'chimie',theme:'titrage',tags:['Dissolution','Titrage colorimétrique'],pdf:B+'ece_26_pc_55.pdf',yt:[{l:'Correction',u:Y+'JadQzhtk_IY'}]},
+  {id:'PC56',title:'Électrozingage',type:'chimie',theme:'electrochimie',tags:['Montage électrolyse','Électrodéposition'],pdf:B+'ece_26_pc_56.pdf',yt:[{l:'Correction',u:Y+'p0rGq53RAKo'}]},
+  {id:'PC57',title:'Écran de smartphone',type:'physique',theme:'ondes',tags:['Interférences','Tableur grapheur'],pdf:B+'ece_26_pc_57.pdf',yt:[{l:'Correction',u:Y+'kf5wHO7Kadw'}]},
+  {id:'PC58',title:'Arrosage d\'un potager',type:'physique',theme:'energie',tags:['Mécanique des fluides','Débit volumique','Poiseuille','Tableur grapheur'],pdf:B+'ece_26_pc_58.pdf',yt:[{l:'Correction',u:Y+'C_sU8ZONGTE'}]},
+  {id:'PC59',title:'Un brin trop épais ?',type:'physique',theme:'optique',tags:['Diffraction par un fil','Python'],pdf:B+'ece_26_pc_59.pdf',yt:[]},
+  {id:'PC60',title:'Poulailler automatisé !',type:'physique',theme:'energie',tags:['Rendement panneau solaire','Tableur grapheur','Puissance'],pdf:B+'ece_26_pc_60.pdf',yt:[{l:'Correction',u:Y+'_o9VB2L5Hl8'}]},
+  {id:'PC61',title:'Ammoniaque',type:'chimie',theme:'titrage',tags:['Dilution','Titrage conductimétrique','Tableur grapheur'],pdf:B+'ece_26_pc_61.pdf',yt:[{l:'Titrage conductimétrique',u:Y+'atJ4Lt7RxEY'}]},
+  {id:'PC62',title:'Écran tactile capacitif (A+B)',type:'physique',theme:'electricite',tags:['Circuit RC','Arduino / Micro:Bit'],pdf:B+'ece_26_pc_62_a.pdf',pdf2:B+'ece_26_pc_62_b.pdf',yt:[]},
+  {id:'PC63',title:'Éclairage piloté',type:'physique',theme:'electricite',tags:['Dipôle RC','Décharge condensateur'],pdf:B+'ece_26_pc_63.pdf',yt:[{l:'Correction',u:Y+'ZAWl1tpkVAI'}]},
+  {id:'PC64',title:'Liquide de refroidissement',type:'physique',theme:'energie',tags:['Capacité thermique calorimètre','Python'],pdf:B+'ece_26_pc_64.pdf',yt:[{l:'Correction',u:Y+'1HuqnjmIsqM'}]},
+  {id:'PC65',title:'Liquide pour voiture',type:'physique',theme:'energie',tags:['Thermodynamique','Calorimètre'],pdf:B+'ece_26_pc_65.pdf',yt:[{l:'Correction',u:Y+'nFr40X2s0QM'}]},
+  // PC66–PC90 : sujets supplémentaires 2026 (indexés depuis eprofs.fr)
+  {id:'PC66',title:'Pile à combustible',type:'chimie',theme:'electrochimie',tags:['Pile H2','Électrochimie','Tableur grapheur'],pdf:B+'ece_26_pc_66.pdf',yt:[]},
+  {id:'PC67',title:'Savon liquide',type:'chimie',theme:'titrage',tags:['Dissolution','Titrage pH-métrique'],pdf:B+'ece_26_pc_67.pdf',yt:[]},
+  {id:'PC68',title:'Pendule de Newton',type:'physique',theme:'mecanique',tags:['Conservation énergie mécanique','Pointage vidéo','Python'],pdf:B+'ece_26_pc_68.pdf',yt:[]},
+  {id:'PC69',title:'Cellule solaire',type:'physique',theme:'energie',tags:['Caractéristique I-U','Tableur grapheur','Rendement'],pdf:B+'ece_26_pc_69.pdf',yt:[]},
+  {id:'PC70',title:'Dosage du cuivre',type:'chimie',theme:'cinetique',tags:['Dosage spectrophotométrique','Étalonnage'],pdf:B+'ece_26_pc_70.pdf',yt:[]},
+  {id:'PC71',title:'Synthèse du paracétamol',type:'chimie',theme:'synthese',tags:['Montage à reflux','Filtration Büchner','CCM','Rendement'],pdf:B+'ece_26_pc_71.pdf',yt:[]},
+  {id:'PC72',title:'Projectile en rotation',type:'physique',theme:'mecanique',tags:['Pointage vidéo','Tableur grapheur','Énergie'],pdf:B+'ece_26_pc_72.pdf',yt:[]},
+  {id:'PC73',title:'Eau de source',type:'chimie',theme:'titrage',tags:['Titrage colorimétrique','Dureté de l\'eau'],pdf:B+'ece_26_pc_73.pdf',yt:[]},
+  {id:'PC74',title:'Effet photoélectrique',type:'physique',theme:'optique',tags:['Mesure courant photoélectrique','Python'],pdf:B+'ece_26_pc_74.pdf',yt:[]},
+  {id:'PC75',title:'Caféine dans le café',type:'chimie',theme:'cinetique',tags:['Extraction solide-liquide','Dosage spectrophotométrique'],pdf:B+'ece_26_pc_75.pdf',yt:[]},
+  {id:'PC76',title:'Atome de Bohr',type:'physique',theme:'optique',tags:['Spectre d\'émission','Tableur grapheur'],pdf:B+'ece_26_pc_76.pdf',yt:[]},
+  {id:'PC77',title:'Encre effaçable',type:'chimie',theme:'synthese',tags:['CCM','Dissolution','Tests chimiques'],pdf:B+'ece_26_pc_77.pdf',yt:[]},
+  {id:'PC78',title:'Ressort et énergie',type:'physique',theme:'mecanique',tags:['Énergie potentielle élastique','Pointage vidéo','Python'],pdf:B+'ece_26_pc_78.pdf',yt:[]},
+  {id:'PC79',title:'Eau ozonée',type:'chimie',theme:'titrage',tags:['Dissolution','Titrage iodométrique'],pdf:B+'ece_26_pc_79.pdf',yt:[]},
+  {id:'PC80',title:'Smartphone et lumière',type:'physique',theme:'optique',tags:['Spectre LED','Mesure longueur d\'onde'],pdf:B+'ece_26_pc_80.pdf',yt:[]},
+  {id:'PC81',title:'Biodiesel',type:'chimie',theme:'synthese',tags:['Transestérification','Montage à reflux','CCM'],pdf:B+'ece_26_pc_81.pdf',yt:[]},
+  {id:'PC82',title:'Saut à l\'élastique',type:'physique',theme:'mecanique',tags:['Énergie mécanique','Pointage vidéo','Tableur grapheur'],pdf:B+'ece_26_pc_82.pdf',yt:[]},
+  {id:'PC83',title:'Sulfate de cuivre',type:'chimie',theme:'dissolution',tags:['Dissolution','Cristallisation','Masse volumique'],pdf:B+'ece_26_pc_83.pdf',yt:[]},
+  {id:'PC84',title:'Circuit LC',type:'physique',theme:'electricite',tags:['Oscillations LC','Acquisition','Python'],pdf:B+'ece_26_pc_84.pdf',yt:[]},
+  {id:'PC85',title:'Anesthésique local',type:'chimie',theme:'synthese',tags:['Synthèse organique','Extraction','CCM','Rendement'],pdf:B+'ece_26_pc_85.pdf',yt:[]},
+  {id:'PC86',title:'Spectroscopie solaire',type:'physique',theme:'optique',tags:['Spectre solaire','Réseau de diffraction'],pdf:B+'ece_26_pc_86.pdf',yt:[]},
+  {id:'PC87',title:'Antiacide',type:'chimie',theme:'titrage',tags:['Dosage conductimétrique','Titrage en retour'],pdf:B+'ece_26_pc_87.pdf',yt:[]},
+  {id:'PC88',title:'Oscillateur harmonique',type:'physique',theme:'mecanique',tags:['Pendule','Acquisition','Tableur grapheur'],pdf:B+'ece_26_pc_88.pdf',yt:[]},
+  {id:'PC89',title:'Colorant alimentaire',type:'chimie',theme:'cinetique',tags:['Décoloration','Suivi cinétique','Spectrophotométrie'],pdf:B+'ece_26_pc_89.pdf',yt:[]},
+  {id:'PC90',title:'Lentille et miroir',type:'physique',theme:'optique',tags:['Auto-collimation','Distance focale'],pdf:B+'ece_26_pc_90.pdf',yt:[]},
+];
+
+const iPDF=`<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`;
+const iYT=`<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 0-3.77-2.7C14.22 4 12 4 12 4s-2.22 0-3.82.19a4.83 4.83 0 0 0-3.77 2.7A27.14 27.14 0 0 0 4 12a27.14 27.14 0 0 0 .41 5.31 4.83 4.83 0 0 0 3.77 2.7C9.78 20 12 20 12 20s2.22 0 3.82-.19a4.83 4.83 0 0 0 3.77-2.7A27.14 27.14 0 0 0 20 12a27.14 27.14 0 0 0-.41-5.31zM10 15V9l5 3-5 3z"/></svg>`;
+
+function mkCard(s){
+  const tc=s.type==='both'?'bo':s.type==='chimie'?'ch':'ph';
+  const bc=s.type==='both'?'bbo':s.type==='chimie'?'bch':'bph';
+  const bl=s.type==='both'?'Chimie+Physique':s.type==='chimie'?'Chimie':'Physique';
+  const tgs=s.tags.map(t=>{
+    let c='tag';
+    if(/python|arduino|micro/i.test(t)) c+=' ty';
+    else if(/tableur|grapheur|acquisition/i.test(t)) c+=' tb2';
+    return `<span class="${c}">${t}</span>`;
+  }).join('');
+  const pdfs=`<a class="abtn apdf" href="${s.pdf}" target="_blank" rel="noopener">${iPDF} PDF${s.pdf2?' A':''}</a>`+(s.pdf2?`<a class="abtn apdf" href="${s.pdf2}" target="_blank" rel="noopener">${iPDF} PDF B</a>`:'');
+  const yts=(s.yt||[]).map(v=>`<a class="abtn ayt" href="${v.u}" target="_blank" rel="noopener">${iYT} ${v.l}</a>`).join('');
+  const hasPy=s.tags.some(t=>/python|arduino/i.test(t));
+  const hasAr=s.tags.some(t=>/arduino|micro/i.test(t));
+  return `<div class="card ${tc} rv"
+    data-s="${(s.title+' '+s.tags.join(' ')).toLowerCase()}"
+    data-theme="${s.theme}"
+    data-type="${s.type}"
+    data-py="${hasPy||hasAr?'1':'0'}">
+    <div class="card-top"><span class="card-id">${s.id}</span><span class="badge ${bc}">${bl}</span></div>
+    <div class="card-title">${s.title}</div>
+    <div class="tags">${tgs}</div>
+    <div class="acts">${pdfs}${yts}</div>
+  </div>`;
+}
+
+// POPULATE
+function pop(){
+  document.getElementById('ag').innerHTML=subjects.map(mkCard).join('');
+  const gmap={titrage:'g-titrage',cinetique:'g-cinetique',synthese:'g-synthese',electrochimie:'g-electrochimie',dissolution:'g-dissolution',optique:'g-optique',mecanique:'g-mecanique',electricite:'g-electricite',energie:'g-energie',ondes:'g-ondes'};
+  subjects.forEach(s=>{
+    const el=document.getElementById(gmap[s.theme]);
+    if(el) el.innerHTML+=mkCard(s);
+  });
+  const py=document.getElementById('g-python'),ar=document.getElementById('g-arduino'),tb=document.getElementById('g-tableur');
+  subjects.forEach(s=>{
+    const hasPy=s.tags.some(t=>/python/i.test(t));
+    const hasAr=s.tags.some(t=>/arduino|micro/i.test(t));
+    const hasTb=s.tags.some(t=>/tableur|grapheur|acquisition/i.test(t));
+    if(hasAr) ar.innerHTML+=mkCard(s);
+    else if(hasPy) py.innerHTML+=mkCard(s);
+    else if(hasTb) tb.innerHTML+=mkCard(s);
+  });
+  const ch=subjects.filter(s=>s.type==='chimie'||s.type==='both').length;
+  const ph=subjects.filter(s=>s.type==='physique').length;
+  document.getElementById('cc-chimie').textContent=ch+' sujets';
+  document.getElementById('cc-physique').textContent=ph+' sujets';
+  rc();
+  setTimeout(rev,80);
+}
+
+// FILTER
+let chip='all',q='';
+function filt(){q=document.getElementById('si').value.trim().toLowerCase();af();}
+function sc(b){document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');chip=b.dataset.f;af();}
+function af(){
+  const cards=document.querySelectorAll('#ag .card');
+  let v=0;
+  cards.forEach(c=>{
+    const sq=!q||c.dataset.s.includes(q);
+    let ch=true;
+    if(chip!=='all'){
+      if(chip==='python') ch=c.dataset.py==='1';
+      else ch=c.dataset.theme===chip;
+    }
+    const show=sq&&ch;
+    c.style.display=show?'':'none';
+    if(show) v++;
+  });
+  rc(v,cards.length);
+  document.getElementById('em').style.display=v===0?'block':'none';
+  rev();
+}
+function rc(v,t){
+  const el=document.getElementById('rc');
+  if(v===undefined) el.textContent=subjects.length+' sujets';
+  else el.textContent=v+' sujet'+(v>1?'s':'')+' affiché'+(v>1?'s':'')+' sur '+t;
+}
+
+// TABS
+function sw(b,t){
+  document.querySelectorAll('.tb').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.sec').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  document.getElementById('t-'+t).classList.add('on');
+  setTimeout(rev,50);
+}
+
+// REVEAL
+function rev(){
+  document.querySelectorAll('.rv:not(.vis)').forEach((el,i)=>{
+    const r=el.getBoundingClientRect();
+    if(r.top<window.innerHeight+100) setTimeout(()=>el.classList.add('vis'),i*22);
+  });
+}
+window.addEventListener('scroll',rev,{passive:true});
+pop();
+</script>
+</body>
+</html>
